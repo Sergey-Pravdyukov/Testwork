@@ -1,0 +1,39 @@
+[tool.poetry]
+name = "secunda-directory-api"
+version = "0.1.0"
+description = "REST API справочник (Организации, Здания, Деятельности) на FastAPI + SQLAlchemy + Alembic + PostgreSQL"
+readme = "README.md"
+packages = [{ include = "app" }]
+
+[tool.poetry.dependencies]
+python = "^3.12"
+fastapi = "0.115.8"
+uvicorn = { version = "0.34.0", extras = ["standard"] }
+pydantic = "2.10.6"
+pydantic-settings = "2.7.1"
+SQLAlchemy = "2.0.37"
+psycopg = { version = "3.2.4", extras = ["binary"] }
+alembic = "1.14.1"
+
+[tool.poetry.group.dev.dependencies]
+pytest = "8.3.4"
+httpx = "0.28.1"
+ruff = "0.9.3"
+black = "25.1.0"
+
+[tool.poetry.scripts]
+secunda-seed = "app.seed:seed"
+
+[build-system]
+requires = ["poetry-core>=1.8.0"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.black]
+line-length = 100
+target-version = ["py312"]
+
+
